@@ -1,0 +1,6 @@
+- https://www.tgn-tokyo.jp/
+- https://www.tgn-tokyo.jp/office
+- https://www.tgn-tokyo.jp/service01
+- https://www.tgn-tokyo.jp/service02
+- https://www.tgn-tokyo.jp/inheritance
+- https://www.tgn-tokyo.jp/recruit
