@@ -4,170 +4,306 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TGN東京 改善提案版 | 税務・会計・相続の相談導線を再設計</title>
-  <meta name="description" content="税理士法人TGN東京の公開情報をもとに制作した改善提案版サイトです。スマホ導線、相談導線、サービス整理を中心に再設計しています。" />
+  <meta name="description" content="税理士法人TGN東京の公開情報をもとに制作した改善提案版サイトです。atomic design と UX を意識し、スマホ導線・相談導線・情報設計を再構成しています。" />
+  <meta name="theme-color" content="#0f766e" />
   <style>
-    :root{--bg:#f7fafc;--text:#0f172a;--muted:#475569;--line:#dbe4ee;--brand:#0f766e;--brand2:#0ea5a4;--card:#ffffff;--accent:#ecfeff}
-    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    a{text-decoration:none;color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-    header{position:sticky;top:0;background:rgba(247,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:800}.menu{display:flex;gap:18px;font-size:14px;color:var(--muted)}
-    .hero{padding:64px 0 40px;background:linear-gradient(180deg,#ecfeff 0,#f7fafc 60%)}
-    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{display:inline-block;background:#ccfbf1;color:#115e59;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
-    h1{font-size:44px;line-height:1.15;margin:16px 0}p.lead{font-size:18px;color:var(--muted);margin:0 0 22px}.cta{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:14px 18px;border-radius:12px;font-weight:700;border:1px solid transparent}.btn.primary{background:var(--brand);color:#fff}.btn.secondary{background:#fff;border-color:var(--line)}
-    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.kpis strong{display:block;font-size:22px}
-    section{padding:44px 0}.section-title{font-size:30px;margin:0 0 10px}.section-desc{color:var(--muted);margin:0 0 24px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin-top:0}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{padding-left:18px;margin:10px 0 0}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.step b{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--accent);color:var(--brand);margin-bottom:12px}
-    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px 16px;border-radius:14px;font-size:14px}
-    footer{padding:32px 0 60px;color:var(--muted);font-size:14px}
-    @media (max-width:900px){.hero-grid,.two,.contact{grid-template-columns:1fr}.cards,.steps,.kpis{grid-template-columns:1fr}.menu{display:none}h1{font-size:34px}}
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f0fdfa;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ee;
+      --brand: #0f766e;
+      --brand-strong: #115e59;
+      --brand-soft: #ccfbf1;
+      --accent: #ecfeff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, .08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --container: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    .stack-sm > * + * { margin-top: 10px; }
+    .stack-md > * + * { margin-top: 16px; }
+    .stack-lg > * + * { margin-top: 24px; }
+    .section { padding: 56px 0; }
+    .section-tight { padding: 38px 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .title-xl {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+    .title-lg { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; margin: 0; }
+    .title-md { font-size: 22px; line-height: 1.3; margin: 0; }
+    .text-lead { font-size: 18px; color: var(--muted); margin: 0; }
+    .text-muted { color: var(--muted); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 15px;
+      transition: .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: var(--shadow); }
+    .btn-secondary { background: var(--surface); border-color: var(--line); color: var(--text); }
+    .btn-ghost { background: transparent; border-color: var(--line); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-body { padding: 24px; }
+    .card-soft { background: linear-gradient(180deg, #ffffff 0%, #f8fffe 100%); }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--brand-strong);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(248, 250, 252, .88);
+      border-bottom: 1px solid rgba(219, 228, 238, .9);
+    }
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand-mark { font-weight: 900; letter-spacing: -.01em; }
+    .brand-mark span { color: var(--brand); }
+    .site-nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+    .hero {
+      padding: 66px 0 42px;
+      background: radial-gradient(circle at top right, rgba(204, 251, 241, .9), transparent 34%), linear-gradient(180deg, #f0fdfa 0%, #f8fafc 65%);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy { display: flex; flex-direction: column; gap: 18px; }
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .hero-proof .card-body { padding: 16px; }
+    .hero-proof strong { display: block; font-size: 20px; }
+    .proposal-note {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #9a3412;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--brand-strong); font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .list { margin: 0; padding-left: 18px; color: var(--muted); }
+    .list li + li { margin-top: 8px; }
+    .step {
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .step__number {
+      width: 32px; height: 32px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--brand-soft); color: var(--brand-strong); font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .contact-cta {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+    }
+    .contact-cta .text-muted { color: rgba(255,255,255,.82); }
+    .footer {
+      padding: 32px 0 60px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 960px) {
+      .hero__grid, .grid-2, .contact-layout { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .hero-proof { grid-template-columns: 1fr; }
+      .site-nav { display: none; }
+      .hero { padding-top: 44px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="logo">税理士法人TGN東京 <span style="color:#0f766e">改善提案版</span></div>
-      <nav class="menu">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand-mark">税理士法人TGN東京 <span>改善提案版</span></div>
+      <nav class="site-nav">
         <a href="#services">サービス</a>
-        <a href="#strengths">選ばれる理由</a>
+        <a href="#strengths">強み</a>
+        <a href="#flow">相談の流れ</a>
         <a href="#office">事務所情報</a>
         <a href="#contact">お問い合わせ</a>
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">公開情報をもとに再設計した提案版</span>
-          <h1>経営の意思決定を、<br>税務・会計・相続の伴走で支える。</h1>
-          <p class="lead">創業支援、税務・会計、事業計画、相続・事業承継まで。TGN東京の強みがひと目で伝わり、スマホでも相談しやすい導線を意識して再構成しました。</p>
-          <div class="cta">
-            <a class="btn primary" href="#contact">まずは相談する</a>
-            <a class="btn secondary" href="#services">サービスを見る</a>
+      <div class="container hero__grid">
+        <div class="hero-copy">
+          <div class="stack-md">
+            <span class="pill">営業用の改善提案版 / 公開情報をもとに再構成</span>
+            <h1 class="title-xl">税務・会計だけで終わらない。<br>経営と相続まで相談しやすいサイトへ。</h1>
+            <p class="text-lead">TGN東京の公開情報をもとに、<strong>誰に・何を・どう相談できるか</strong> が短時間で伝わるよう再設計しました。atomic design を意識し、CTA・情報階層・スマホUXを重点改善しています。</p>
           </div>
-          <div class="kpis">
-            <div><strong>税務・会計</strong><span>月次支援から申告まで</span></div>
-            <div><strong>創業・経営支援</strong><span>計画策定と黒字体質化</span></div>
-            <div><strong>相続・承継</strong><span>事前対策から申告まで</span></div>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#contact">提案の要点を見る</a>
+            <a class="btn btn-secondary" href="https://www.tgn-tokyo.jp/" target="_blank" rel="noopener">元サイトを見る</a>
           </div>
-        </div>
-        <div class="panel">
-          <h3 style="margin-top:0">この提案版で改善した観点</h3>
-          <ul class="list">
-            <li>ファーストビューで「誰に何を提供するか」を即時に明確化</li>
-            <li>法人 / 個人 / 相続の導線を整理して迷いを減少</li>
-            <li>問い合わせCTAを各セクションに配置し、スマホでも行動しやすく設計</li>
-            <li>事務所の理念・専門性・所在地を読みやすく再構成</li>
-          </ul>
-          <div class="notice" style="margin-top:16px">これは正式サイトではなく、公開情報をもとに作成した営業用の改善提案版です。</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="wrap">
-        <h2 class="section-title">サービスを、相談者の視点で整理</h2>
-        <p class="section-desc">既存サイトの公開情報をもとに、主な支援内容を「相談したい人」が理解しやすい順で再整理しています。</p>
-        <div class="cards">
-          <article class="card">
-            <h3>法人のお客様</h3>
-            <p>月次巡回監査、決算・申告、経営数値の可視化、同業比較を通じて、経営判断に役立つ支援を提供。</p>
-            <ul class="list"><li>税務・会計・決算</li><li>経営アドバイス</li><li>黒字体質づくり</li></ul>
-          </article>
-          <article class="card">
-            <h3>創業・経営支援</h3>
-            <p>創業計画の作成、資金・販売・人材などの経営課題整理、計画と実績の差異確認まで一貫支援。</p>
-            <ul class="list"><li>創業計画の策定</li><li>PDCA運用支援</li><li>事業計画の伴走</li></ul>
-          </article>
-          <article class="card">
-            <h3>相続・事業承継</h3>
-            <p>財産分析、相続税シミュレーション、生前贈与、遺言書作成支援など、事前準備と申告をサポート。</p>
-            <ul class="list"><li>相続対策</li><li>相続税申告</li><li>事業承継支援</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="strengths">
-      <div class="wrap two">
-        <div class="panel">
-          <h2 class="section-title">選ばれる理由</h2>
-          <ul class="list">
-            <li>税務・会計にとどまらず、経営相談まで視野に入れた支援</li>
-            <li>弁護士・社労士・行政書士・司法書士等との連携による総合対応</li>
-            <li>「自利利他」の精神と、信頼されるパートナーを目指す姿勢</li>
-            <li>港区西新橋・川口の2拠点体制</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h2 class="section-title">こんな方に向いています</h2>
-          <ul class="list">
-            <li>創業直後で、税務・会計体制を整えたい方</li>
-            <li>毎月の数値を見ながら経営改善したい方</li>
-            <li>相続や事業承継を早めに準備したい方</li>
-            <li>税務以外も含めて相談できるパートナーを探している方</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2 class="section-title">相談までの流れ</h2>
-        <div class="steps">
-          <div class="step"><b>1</b><div>お問い合わせ</div><p>まずは現状のお悩みやご相談内容を共有。</p></div>
-          <div class="step"><b>2</b><div>ヒアリング</div><p>事業状況や課題、希望する支援範囲を確認。</p></div>
-          <div class="step"><b>3</b><div>ご提案</div><p>必要な支援内容と進め方を整理して提案。</p></div>
-          <div class="step"><b>4</b><div>伴走開始</div><p>税務・会計・経営の継続支援へ。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="office">
-      <div class="wrap two">
-        <div class="card">
-          <h3>事務所情報</h3>
-          <p><strong>東京オフィス</strong><br>〒105-0003 東京都港区西新橋3-6-10 マストライフ西新橋ビル4F</p>
-          <p><strong>TEL</strong><br>03-6452-8701</p>
-          <p><strong>FAX</strong><br>03-6452-8702</p>
-        </div>
-        <div class="card">
-          <h3>対応領域</h3>
-          <ul class="list">
-            <li>税務・会計・決算</li>
-            <li>創業支援・経営支援</li>
-            <li>相続税シミュレーション・申告</li>
-            <li>事業承継対策</li>
-            <li>他士業連携による総合支援</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap contact">
-        <div class="panel">
-          <h2 class="section-title">お問い合わせ導線の提案</h2>
-          <p class="section-desc">正式な送信フォームは既存サイト側に残しつつ、提案版では行動ボタンと相談ハードルの低い説明を前面に配置しています。</p>
-          <div class="cta">
-            <a class="btn primary" href="https://www.tgn-tokyo.jp/form/kirameki-taxjp/contact" target="_blank" rel="noopener">既存フォームへ進む</a>
-            <a class="btn secondary" href="mailto:info@example.com">メール相談イメージ</a>
+          <div class="hero-proof">
+            <article class="card card-soft"><div class="card-body"><strong>法人支援</strong><span class="text-muted">月次・決算・経営の伴走</span></div></article>
+            <article class="card card-soft"><div class="card-body"><strong>創業支援</strong><span class="text-muted">計画策定と黒字体質化</span></div></article>
+            <article class="card card-soft"><div class="card-body"><strong>相続・承継</strong><span class="text-muted">事前対策から申告まで</span></div></article>
           </div>
         </div>
-        <div class="panel">
-          <h3 style="margin-top:0">提案意図</h3>
-          <p>既存サイトは情報量は十分ある一方で、スマホ時の第一印象・導線・サービス整理に改善余地があります。この提案版では「何を相談できるか」「どのように問い合わせるか」を短時間で理解できる構成に寄せています。</p>
+        <aside class="card">
+          <div class="card-body stack-md">
+            <div><span class="badge">改善ポイント</span></div>
+            <h2 class="title-md">今回のリプレイス提案で意識したUX</h2>
+            <ul class="list">
+              <li>ファーストビューで「対応範囲」と「相談価値」がすぐ伝わる</li>
+              <li>法人 / 創業 / 相続の3導線を整理し、迷いを減らす</li>
+              <li>CTAを各セクションに配置して行動しやすくする</li>
+              <li>事務所の信頼性・所在地・支援スタンスを読みやすく見せる</li>
+            </ul>
+            <div class="proposal-note">このページは正式運営サイトではなく、営業用に作成した改善提案版です。既存公開情報をもとに新規構成で制作しています。</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-tight">
+      <div class="container">
+        <div class="card contact-cta">
+          <div class="card-body grid-2 contact-layout" style="align-items:center;">
+            <div class="stack-sm">
+              <span class="badge" style="background:rgba(255,255,255,.16); color:#fff;">CTAの前倒し</span>
+              <h2 class="title-md">「まず相談してみよう」と思える導線を、最初に置く。</h2>
+              <p class="text-muted">士業サイトでは情報量よりも、最初の安心感と相談のしやすさが重要です。提案版では、行動ボタンを冒頭に置き、問い合わせまでの心理的距離を短くしています。</p>
+            </div>
+            <div class="button-row" style="justify-content:flex-start; align-items:center;">
+              <a class="btn btn-secondary" href="https://www.tgn-tokyo.jp/form/kirameki-taxjp/contact" target="_blank" rel="noopener">既存フォームを見る</a>
+              <a class="btn btn-ghost" href="#services" style="color:#fff; border-color:rgba(255,255,255,.35);">整理したサービスを見る</a>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+    <section id="services" class="section">
+      <div class="container stack-lg">
+        <div class="stack-sm">
+          <span class="pill">Organism: Services Grid</span>
+          <h2 class="title-lg">相談者の視点で、サービスを3つに整理</h2>
+          <p class="text-lead">既存公開情報にある内容を、「何を頼めるのか」がひと目で分かるように再編しています。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="card-body stack-sm"><div class="feature-icon">法</div><h3 class="title-md">法人のお客様</h3><p class="text-muted">巡回監査、決算・申告、経営数値の可視化、同業比較を通じて、経営判断に役立つ支援を提供。</p><ul class="list"><li>税務・会計・決算</li><li>経営アドバイス</li><li>月次支援と黒字体質づくり</li></ul></div></article>
+          <article class="card"><div class="card-body stack-sm"><div class="feature-icon">創</div><h3 class="title-md">創業・経営支援</h3><p class="text-muted">創業計画の作成、資金・販売・人材などの課題整理、計画と実績の差異確認まで一貫支援。</p><ul class="list"><li>創業計画の策定</li><li>PDCAの運用支援</li><li>経営改善の伴走</li></ul></div></article>
+          <article class="card"><div class="card-body stack-sm"><div class="feature-icon">相</div><h3 class="title-md">相続・事業承継</h3><p class="text-muted">財産分析、相続税シミュレーション、生前贈与、遺言書作成支援など、事前準備から申告までサポート。</p><ul class="list"><li>相続対策</li><li>相続税申告</li><li>事業承継支援</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="strengths" class="section" style="background:#f0fdfa; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container stack-lg">
+        <div class="stack-sm">
+          <span class="pill">Organism: Trust + Fit</span>
+          <h2 class="title-lg">信頼感と相性が伝わる設計に変更</h2>
+          <p class="text-lead">士業サイトは「すごそう」より、「相談してよさそう」が重要です。理念・連携・対象者を整理して、不安を減らす構成にしています。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card"><div class="card-body stack-sm"><h3 class="title-md">選ばれる理由</h3><ul class="list"><li>税務・会計にとどまらず、経営相談まで視野に入れた支援</li><li>弁護士・社労士・行政書士・司法書士等との連携による総合対応</li><li>「自利利他」の精神と、信頼されるパートナーを目指す姿勢</li><li>東京・川口の2拠点体制</li></ul></div></article>
+          <article class="card"><div class="card-body stack-sm"><h3 class="title-md">こんな方に向いています</h3><ul class="list"><li>創業直後で、税務・会計体制を整えたい方</li><li>毎月の数字を見ながら経営改善したい方</li><li>相続や事業承継を早めに準備したい方</li><li>税務以外も含めて相談できるパートナーを探している方</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="flow" class="section">
+      <div class="container stack-lg">
+        <div class="stack-sm">
+          <span class="pill">Organism: Consultation Flow</span>
+          <h2 class="title-lg">相談までの流れを見える化</h2>
+          <p class="text-lead">問い合わせ後の流れが分かると、初回相談の心理的ハードルは下がります。</p>
+        </div>
+        <div class="grid-4">
+          <div class="step"><div class="step__number">1</div><h3 class="title-md">お問い合わせ</h3><p class="text-muted">まずは現在のお悩みや相談内容を共有。</p></div>
+          <div class="step"><div class="step__number">2</div><h3 class="title-md">ヒアリング</h3><p class="text-muted">事業状況や課題、希望する支援範囲を確認。</p></div>
+          <div class="step"><div class="step__number">3</div><h3 class="title-md">ご提案</h3><p class="text-muted">必要な支援内容と進め方を整理して提案。</p></div>
+          <div class="step"><div class="step__number">4</div><h3 class="title-md">伴走開始</h3><p class="text-muted">税務・会計・経営・相続の継続支援へ。</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="office" class="section" style="padding-top:20px;">
+      <div class="container grid-2">
+        <article class="card"><div class="card-body stack-sm"><span class="badge">Office</span><h2 class="title-md">事務所情報</h2><p><strong>東京オフィス</strong><br>〒105-0003 東京都港区西新橋3-6-10 マストライフ西新橋ビル4F</p><p><strong>TEL</strong><br>03-6452-8701</p><p><strong>FAX</strong><br>03-6452-8702</p></div></article>
+        <article class="card"><div class="card-body stack-sm"><span class="badge">Scope</span><h2 class="title-md">対応領域</h2><ul class="list"><li>税務・会計・決算</li><li>創業支援・経営支援</li><li>相続税シミュレーション・申告</li><li>事業承継対策</li><li>他士業連携による総合支援</li></ul></div></article>
+      </div>
+    </section>
+    <section id="contact" class="section">
+      <div class="container grid-2">
+        <article class="card contact-cta"><div class="card-body stack-md"><span class="badge" style="background:rgba(255,255,255,.16); color:#fff;">Final CTA</span><h2 class="title-md">この方向性なら、さらに精度を上げられます</h2><p class="text-muted">もし方向性がよければ、事務所の強み・実績・ターゲット顧客をヒアリングし、正式な訴求に合わせてコピーと導線を調整できます。</p><div class="button-row"><a class="btn btn-secondary" href="https://www.tgn-tokyo.jp/form/kirameki-taxjp/contact" target="_blank" rel="noopener">既存フォームへ</a><a class="btn btn-ghost" href="mailto:info@example.com" style="color:#fff; border-color:rgba(255,255,255,.35);">メール相談の想定</a></div></div></article>
+        <article class="card"><div class="card-body stack-md"><span class="badge">Why this proposal</span><h2 class="title-md">今回の改善方針</h2><ul class="list"><li>Atomic design を意識して再利用しやすい要素構成に整理</li><li>Hero / Services / Trust / Flow / Contact の5つの主要 organism に分解</li><li>相談者の不安を減らすコピーと、行動しやすいCTA配置に変更</li><li>スマホでの可読性を優先し、余白と情報密度を調整</li></ul></div></article>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">本ページは営業用に作成した改善提案版です。掲載情報は公開情報をもとに再構成しており、正式な運営サイトではありません。</div>
+  <footer class="footer">
+    <div class="container">本ページは営業用に制作した改善提案版です。掲載情報は公開情報をもとに再構成しており、正式な運営サイトではありません。</div>
   </footer>
 </body>
 </html>
